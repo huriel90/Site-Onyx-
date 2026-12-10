@@ -52,7 +52,7 @@ function motor(D){const seed=D.s,U=D.U.map(([k,h,L,ah,ao],i)=>({i,k,h,L,ah,ao}))
    if(hit.size){const seen=new Set();for(const[ui,o]of hit)for(const a of byU.get(ui)||[]){if(seen.has(a))continue;const us=a.x.u;let ok=false,ks=null;
      if(a.x.k==='s'){ok=true;ks=[o.kh]}
      else if(a.x.k==='w'){if(us.every(x=>hit.has(x))){let at=0;ok=true;for(const x of us){const p=hit.get(x).pos.filter(p=>p>=at).sort((a,b)=>a-b)[0];if(p===undefined){ok=false;break}at=p+U[x].L}ks=us.map(x=>hit.get(x).kh)}}
-     else if(ui===us[us.length-1]){ok=true;ks=[];for(let j=0;j<us.length-1;j++){const r=ring[ring.length-(us.length-1-j)],v=r&&r.get(us[j]);if(v===undefined){ok=false;break}ks.push(v)}ks.push(o.kh)}
+     else if(ui===us[us.length-1]){ok=true;ks=[];for(let j=0;j<us.length-1;j++){const r=ring[ring.length-(us.length-1-j)],v=r&&r.get(us[j]);if(v==null){ok=false;break}ks.push(v)}ks.push(o.kh)}
      if(ok){seen.add(a);if(!a.s)a.s=open(a.x.e,ks);out.push(a)}}}
    let m=null;if(hit.size){m=new Map();for(const[ui,o]of hit)m.set(ui,o.kh)}ring.push(m);if(ring.length>40)ring.shift();
    return out}}}}
