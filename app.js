@@ -25,7 +25,7 @@ async function login(){const k=await sha(role+'|'+$('#u').value.trim().toLowerCa
  if(k!==HASH[role]){$('#er').textContent='Usuário ou senha incorretos.';$('#lg .glass').animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:260});return}
  ss('onyx-role',role);welcome(role)}
 function enter(r){me=r;$('#lg').hidden=true;$('#app').hidden=false;$('#bd').hidden=r!=='admin';$('#adm').hidden=r!=='admin';$('#pw').value='';if(r==='admin')adminUI();else $('#adm').innerHTML=''}
-$('#gb').onclick=login;$('#pw').onkeydown=e=>e.key==='Enter'&&login();
+$('#gb').onclick=login;$('#pw').onkeydown=e=>{if(e.key==='Enter')login()};$('#u').onkeydown=e=>{if(e.key==='Enter')$('#pw').focus()};
 $('#out').onclick=()=>{ss('onyx-role',null);me=null;$('#adm').innerHTML='';$('#res').innerHTML='';$('#app').hidden=true;$('#lg').hidden=false};
 function logScan(n,f,l,d){const h=ls('onyx-hist',[]);h.unshift({t:Date.now(),n:n.slice(0,60),f,l,r:me,d:(d||[]).slice(0,12)});lw('onyx-hist',h.slice(0,300));if(me==='admin')hist()}
 // ---- painel do administrador (só é montado depois do login ADM) ----
